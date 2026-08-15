@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background Rounded Shield -->
+  <rect x="32" y="32" width="448" height="448" rx="96" fill="url(#bgGrad)"/>
+  
+  <!-- Outer Glow Ring -->
+  <rect x="44" y="44" width="424" height="424" rx="84" fill="none" stroke="url(#accentGrad)" stroke-width="8" opacity="0.6"/>
+
+  <!-- Parking "P" Symbol -->
+  <path d="M160 120 H280 C340 120 380 150 380 205 C380 260 340 290 280 290 H224 V392 H160 V120 Z M224 176 V234 H275 C305 234 320 222 320 205 C320 188 305 176 275 176 H224 Z" fill="#ffffff"/>
+
+  <!-- Smart Car Badge Accent -->
+  <circle cx="370" cy="370" r="54" fill="url(#goldGrad)"/>
+  <path d="M350 375 L362 360 C364 358 368 358 370 360 L376 368 L384 360 C386 358 390 358 392 360 L398 375 C400 379 396 384 390 384 H358 C352 384 348 379 350 375 Z" fill="#ffffff"/>
+  <circle cx="360" cy="384" r="7" fill="#1e293b"/>
+  <circle cx="388" cy="384" r="7" fill="#1e293b"/>
+</svg>
