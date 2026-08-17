@@ -31,24 +31,29 @@ function redirect(string $url): void
 function set_flash(string $type, string $message): void
 {
     if (session_status() !== PHP_SESSION_ACTIVE && !headers_sent()) {
-        @session_start();
+        if (function_exists('init_session')) {
+            init_session();
+        } else {
+            @session_start();
+        }
     }
     $_SESSION['flash'] = ['type' => $type, 'message' => $message];
-    @session_write_close();
 }
 
 function get_flash(): ?array
 {
     if (session_status() !== PHP_SESSION_ACTIVE && !headers_sent()) {
-        @session_start();
+        if (function_exists('init_session')) {
+            init_session();
+        } else {
+            @session_start();
+        }
     }
     if (!isset($_SESSION['flash'])) {
-        @session_write_close();
         return null;
     }
     $flash = $_SESSION['flash'];
     unset($_SESSION['flash']);
-    @session_write_close();
     return $flash;
 }
 

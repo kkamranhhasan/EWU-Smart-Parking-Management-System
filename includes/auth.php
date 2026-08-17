@@ -33,11 +33,6 @@ function init_session(): void
         redirect(url('auth/login.php'));
     }
     $_SESSION['last_activity'] = time();
-
-    // Close session write lock for non-POST requests to prevent session file locking on fast/concurrent clicks
-    if (!is_post()) {
-        session_write_close();
-    }
 }
 
 /**
@@ -193,10 +188,37 @@ function attempt_login(string $email, string $password, bool $remember = false):
  */
 function logout_user(bool $clearRemember = true): void
 {
-    if ($clearRemember && is_logged_in()) {
-        $stmt = db()->prepare('UPDATE users SET remember_token = NULL WHERE user_id = ?');
-        $stmt->execute([current_user_id()]);
-        setcookie(REMEMBER_COOKIE, '', time() - 3600, '/');
+    if (session_status() !== PHP_SESSION_ACTIVE && !headers_sent()) {
+        session_name(SESSION_NAME);
+        session_set_cookie_params([
+            'lifetime' => 0,
+            'path'     => '/',
+            'httponly' => true,
+            'samesite' => 'Lax',
+        ]);
+        @session_start();
+    }
+
+    if ($clearRemember) {
+        $userId = current_user_id();
+        if ($userId > 0) {
+            try {
+                $stmt = db()->prepare('UPDATE users SET remember_token = NULL WHERE user_id = ?');
+                $stmt->execute([$userId]);
+            } catch (\Throwable $e) {
+                // Ignore DB error on logout
+            }
+        }
+        if (!empty($_COOKIE[REMEMBER_COOKIE])) {
+            try {
+                $stmt = db()->prepare('UPDATE users SET remember_token = NULL WHERE remember_token = ?');
+                $stmt->execute([$_COOKIE[REMEMBER_COOKIE]]);
+            } catch (\Throwable $e) {
+                // Ignore
+            }
+            setcookie(REMEMBER_COOKIE, '', time() - 3600, '/');
+            unset($_COOKIE[REMEMBER_COOKIE]);
+        }
     }
 
     $_SESSION = [];
@@ -204,5 +226,7 @@ function logout_user(bool $clearRemember = true): void
         $p = session_get_cookie_params();
         setcookie(session_name(), '', time() - 42000, $p['path'], $p['domain'] ?? '', (bool) $p['secure'], (bool) $p['httponly']);
     }
-    session_destroy();
+    if (session_status() === PHP_SESSION_ACTIVE) {
+        @session_destroy();
+    }
 }
