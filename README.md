@@ -105,6 +105,12 @@ Managing campus vehicular traffic, avoiding bottlenecks, eliminating double book
 
 The application is built on MySQL with the `InnoDB` storage engine and `utf8mb4` character set, normalized to **3NF (Third Normal Form)**.
 
+### 1. Entity-Relationship (ER) Diagram
+![Entity-Relationship Diagram](docs/er_diagram.png)
+
+### 2. Relational Schema Diagram
+![Relational Schema Diagram](docs/schema_diagram.png)
+
 ### Table Summary
 1. **`users`**: System credentials, EWU ID, role (`Admin`, `Student`, `Faculty`, `Security`), account status, and Bcrypt hashed passwords.
 2. **`vehicle_categories`**: Vehicle type definitions (`Car`, `Motorcycle`, `Bicycle`, `SUV`).

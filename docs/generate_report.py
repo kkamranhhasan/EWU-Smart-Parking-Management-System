@@ -1,3 +1,4 @@
+import os
 import docx
 from docx.shared import Pt, Inches, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -257,7 +258,10 @@ def create_report():
 
     # Schema Diagram
     try:
-        doc.add_picture('schema_diagram.jpg', width=Inches(6.2))
+        if os.path.exists('schema_diagram.png'):
+            doc.add_picture('schema_diagram.png', width=Inches(6.2))
+        elif os.path.exists('schema_diagram.jpg'):
+            doc.add_picture('schema_diagram.jpg', width=Inches(6.2))
         schema_cap = doc.add_paragraph('Figure 2: Relational Schema Diagram of the EWU Smart Parking Management System')
         schema_cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
         schema_cap.runs[0].italic = True

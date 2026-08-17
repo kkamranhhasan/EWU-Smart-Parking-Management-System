@@ -126,129 +126,7 @@ The Entity-Relationship model represents the structure of the **EWU Smart Parkin
 
 ### ER Diagram
 
-```mermaid
-flowchart TD
-    %% Styling to mimic Chen's Notation
-    classDef entity fill:#d4edda,stroke:#28a745,stroke-width:2px,color:black,font-weight:bold;
-    classDef relation fill:#fff3cd,stroke:#ffc107,stroke-width:2px,color:black,shape:diamond;
-    classDef attribute fill:#cce5ff,stroke:#0d6efd,stroke-width:1px,color:black,shape:stadium;
-    classDef pk fill:#f8d7da,stroke:#dc3545,stroke-width:2px,color:black,shape:stadium,text-decoration:underline;
-
-    %% ENTITIES
-    U[user]:::entity
-    V[vehicle]:::entity
-    VC[vehicle_category]:::entity
-    PF[parking_floor]:::entity
-    PS[parking_slot]:::entity
-    B[booking]:::entity
-    EEL[entry_exit_log]:::entity
-    PH[parking_history]:::entity
-
-    %% RELATIONSHIPS
-    U_V{owns}:::relation
-    U_B{makes}:::relation
-    U_App{approves}:::relation
-    U_EEL{checks}:::relation
-    VC_V{classifies}:::relation
-    V_B{uses}:::relation
-    PF_PS{contains}:::relation
-    PS_B{assigned to}:::relation
-    B_EEL{has}:::relation
-    B_PH{generates}:::relation
-
-    %% CONNECTIONS
-    U --- U_V --- V
-    U --- U_B --- B
-    U --- U_App --- B
-    U --- U_EEL --- EEL
-    VC --- VC_V --- V
-    V --- V_B --- B
-    PF --- PF_PS --- PS
-    PS --- PS_B --- B
-    B --- B_EEL --- EEL
-    B --- B_PH --- PH
-
-    %% ATTRIBUTES
-    U_id([<u>user_id</u>]):::pk --- U
-    U_ewu([ewu_id]):::attribute --- U
-    U_name([full_name]):::attribute --- U
-    U_email([email]):::attribute --- U
-    U_phone([phone]):::attribute --- U
-    U_pass([password]):::attribute --- U
-    U_role([role]):::attribute --- U
-    U_stat([status]):::attribute --- U
-    U_ca([created_at]):::attribute --- U
-
-    V_id([<u>vehicle_id</u>]):::pk --- V
-    V_uid([user_id]):::attribute --- V
-    V_cid([category_id]):::attribute --- V
-    V_reg([registration_number]):::attribute --- V
-    V_brand([brand]):::attribute --- V
-    V_model([model]):::attribute --- V
-    V_color([colour]):::attribute --- V
-    V_rdate([registration_date]):::attribute --- V
-    V_stat([status]):::attribute --- V
-    V_ca([created_at]):::attribute --- V
-    V_ua([updated_at]):::attribute --- V
-
-    B_id([<u>booking_id</u>]):::pk --- B
-    B_uid([user_id]):::attribute --- B
-    B_vid([vehicle_id]):::attribute --- B
-    B_sid([slot_id]):::attribute --- B
-    B_date([booking_date]):::attribute --- B
-    B_stime([start_time]):::attribute --- B
-    B_etime([end_time]):::attribute --- B
-    B_stat([booking_status]):::attribute --- B
-    B_notes([notes]):::attribute --- B
-    B_ab([approved_by]):::attribute --- B
-    B_aa([approved_at]):::attribute --- B
-    B_canca([cancelled_at]):::attribute --- B
-    B_cancr([cancel_reason]):::attribute --- B
-    B_fine([fine_amount]):::attribute --- B
-    B_ca([created_at]):::attribute --- B
-    B_ua([updated_at]):::attribute --- B
-
-    PF_id([<u>floor_id</u>]):::pk --- PF
-    PF_name([floor_name]):::attribute --- PF
-    PF_lvl([floor_level]):::attribute --- PF
-    PF_ts([total_slots]):::attribute --- PF
-    PF_desc([description]):::attribute --- PF
-    PF_stat([status]):::attribute --- PF
-    PF_ca([created_at]):::attribute --- PF
-
-    PS_id([<u>slot_id</u>]):::pk --- PS
-    PS_fid([floor_id]):::attribute --- PS
-    PS_num([slot_number]):::attribute --- PS
-    PS_type([slot_type]):::attribute --- PS
-    PS_stat([status]):::attribute --- PS
-    PS_ca([created_at]):::attribute --- PS
-    PS_ua([updated_at]):::attribute --- PS
-
-    VC_id([<u>category_id</u>]):::pk --- VC
-    VC_name([category_name]):::attribute --- VC
-    VC_desc([description]):::attribute --- VC
-    VC_stat([status]):::attribute --- VC
-    VC_ca([created_at]):::attribute --- VC
-
-    EEL_id([<u>log_id</u>]):::pk --- EEL
-    EEL_bid([booking_id]):::attribute --- EEL
-    EEL_cb([checked_by]):::attribute --- EEL
-    EEL_entry([entry_time]):::attribute --- EEL
-    EEL_exit([exit_time]):::attribute --- EEL
-    EEL_fine([fine_amount]):::attribute --- EEL
-    EEL_rem([remarks]):::attribute --- EEL
-    EEL_ca([created_at]):::attribute --- EEL
-
-    PH_id([<u>history_id</u>]):::pk --- PH
-    PH_bid([booking_id]):::attribute --- PH
-    PH_uid([user_id]):::attribute --- PH
-    PH_vid([vehicle_id]):::attribute --- PH
-    PH_sid([slot_id]):::attribute --- PH
-    PH_act([action]):::attribute --- PH
-    PH_ab([action_by]):::attribute --- PH
-    PH_at([action_time]):::attribute --- PH
-    PH_det([details]):::attribute --- PH
-```
+![Figure 1: Entity-Relationship Diagram of the EWU Smart Parking Management System](er_diagram.png)
 
 *Figure 1: Entity-Relationship Diagram of the EWU Smart Parking Management System*
 
@@ -258,7 +136,7 @@ flowchart TD
 
 The ER model is converted into relational tables as follows.
 
-![Relational Schema Diagram](schema_diagram.jpg)
+![Figure 2: Relational Schema Diagram of the EWU Smart Parking Management System](schema_diagram.png)
 
 *Figure 2: Relational Schema Diagram of the EWU Smart Parking Management System*
 
