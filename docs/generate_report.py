@@ -57,12 +57,12 @@ def create_report():
     style.font.size = Pt(11)
 
     # ─────────────── COVER PAGE ───────────────
-    title = doc.add_heading('CSE302: Database Systems', level=1)
-    title.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    uni = doc.add_heading('East West University', level=1)
+    uni.alignment = WD_ALIGN_PARAGRAPH.CENTER
 
-    course_p = doc.add_paragraph()
-    course_p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    course_run = course_p.add_run('[Section No.]  |  [Semester Year]')
+    course = doc.add_paragraph()
+    course.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    course_run = course.add_run('CSE302: Database Systems\nSection: 10\nSemester: 2026')
     course_run.font.size = Pt(13)
 
     doc.add_paragraph()
@@ -70,39 +70,42 @@ def create_report():
     report_heading = doc.add_heading('Project Report', level=2)
     report_heading.alignment = WD_ALIGN_PARAGRAPH.CENTER
 
-    doc.add_paragraph()
-
     app_title = doc.add_paragraph()
     app_title.alignment = WD_ALIGN_PARAGRAPH.CENTER
     app_title_run = app_title.add_run('EWU Smart Parking Management System')
     app_title_run.font.size = Pt(18)
     app_title_run.bold = True
 
-    doc.add_paragraph()
-
     url_p = doc.add_paragraph()
     url_p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    url_run = url_p.add_run('https://github.com/kkamranhhasan/EWU-Smart-Parking-Management-System')
+    url_run = url_p.add_run('Project link: https://github.com/kkamranhhasan/EWU-Smart-Parking-Management-System')
     url_run.font.size = Pt(11)
 
     doc.add_paragraph()
+    sub_to = doc.add_paragraph()
+    sub_to_run = sub_to.add_run('Submitted To:\nAntu Chowdhury\nLecturer\nDepartment of CSE')
+    sub_to_run.bold = True
+
     doc.add_paragraph('Submitted by:')
 
     # Student Table
-    student_table = doc.add_table(rows=4, cols=3)
+    student_data = [
+        ['2022-2-60-077', 'Kamran Hasan', '40'],
+        ['2024-3-60-107', 'Zuairah mamun', '30'],
+        ['2024-3-60-161', 'Awishi sinha', '30'],
+    ]
+    student_table = doc.add_table(rows=1 + len(student_data), cols=3)
     student_table.style = 'Table Grid'
     hdr_cells = student_table.rows[0].cells
     for i, h in enumerate(['Student ID', 'Student Name', 'Contribution Percentage']):
         hdr_cells[i].text = h
         hdr_cells[i].paragraphs[0].runs[0].bold = True
 
-    warning = doc.add_paragraph(
-        '\nThe difference between maximum and minimum contribution among the students '
-        'must be at least 10%. Otherwise, penalty will be given to every member of '
-        'the team. Remove this line when you prepare the report.'
-    )
-    warning.runs[0].font.color.rgb = RGBColor(255, 0, 0)
-    warning.runs[0].italic = True
+    for r_idx, row_data in enumerate(student_data):
+        row = student_table.rows[r_idx + 1]
+        for c_idx, val in enumerate(row_data):
+            cell = row.cells[c_idx]
+            cell.text = val
 
     doc.add_page_break()
 

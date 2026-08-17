@@ -105,27 +105,6 @@ Managing campus vehicular traffic, avoiding bottlenecks, eliminating double book
 
 The application is built on MySQL with the `InnoDB` storage engine and `utf8mb4` character set, normalized to **3NF (Third Normal Form)**.
 
-```mermaid
-erDiagram
-    users ||--o{ vehicles : "owns"
-    users ||--o{ bookings : "makes (Student/Faculty)"
-    users ||--o{ bookings : "approves (Admin)"
-    users ||--o{ entry_exit_logs : "checks (Security)"
-    users ||--o{ parking_history : "performs action"
-
-    vehicle_categories ||--o{ vehicles : "categorizes"
-    parking_floors ||--o{ parking_slots : "contains"
-    
-    parking_slots ||--o{ bookings : "reserved for"
-    parking_slots ||--o{ parking_history : "recorded in"
-
-    vehicles ||--o{ bookings : "used in"
-    vehicles ||--o{ parking_history : "recorded in"
-
-    bookings ||--o| entry_exit_logs : "has"
-    bookings ||--o{ parking_history : "tracked in"
-```
-
 ### Table Summary
 1. **`users`**: System credentials, EWU ID, role (`Admin`, `Student`, `Faculty`, `Security`), account status, and Bcrypt hashed passwords.
 2. **`vehicle_categories`**: Vehicle type definitions (`Car`, `Motorcycle`, `Bicycle`, `SUV`).
@@ -241,7 +220,6 @@ EWU-Smart-Parking-Management-System/
 │   └── ewu_parking_management.sql
 ├── docs/                      # Comprehensive academic documentation
 │   ├── Comprehensive_Project_Report.md  # Full project report
-│   ├── PROJECT_GUIDE_BANGLA.md          # Complete Bangla viva & defense guide
 │   ├── DATA_DICTIONARY.md               # Database dictionary & column notes
 │   ├── ER_DIAGRAM.md                    # Mermaid ER Diagram definitions
 │   └── USER_ROLES_WORKFLOW_GUIDE.md     # Detailed user workflow diagrams
@@ -278,10 +256,9 @@ EWU-Smart-Parking-Management-System/
 
 ## 📚 Project Documentation
 
-Detailed academic documentation and viva preparation files are included in the [`docs/`](docs/) directory:
+Detailed academic documentation and project specifications are included in the [`docs/`](docs/) directory:
 
 - 📄 **[Comprehensive Project Report (Markdown)](docs/Comprehensive_Project_Report.md):** Full academic project report with workflow diagrams, relational schemas, and feature-by-feature SQL query breakdowns.
-- 🇧🇩 **[Bangla Project & Viva Guide (বাংলা গাইড)](docs/PROJECT_GUIDE_BANGLA.md):** A complete viva/defense preparation guide in Bengali with top 25 Q&As covering normalization, concurrency, and architecture.
 - 📊 **[Data Dictionary](docs/DATA_DICTIONARY.md):** Table schemas, column types, keys, and constraint definitions.
 - 📐 **[ER Diagram](docs/ER_DIAGRAM.md):** Mermaid diagrams for Chen's notation and Crow's Foot ER representations.
 - 🔄 **[User Roles & Workflow Guide](docs/USER_ROLES_WORKFLOW_GUIDE.md):** Sequence diagrams and step-by-step role guides.
