@@ -227,8 +227,7 @@ EWU-Smart-Parking-Management-System/
 ├── docs/                      # Comprehensive academic documentation
 │   ├── Comprehensive_Project_Report.md  # Full project report
 │   ├── DATA_DICTIONARY.md               # Database dictionary & column notes
-│   ├── ER_DIAGRAM.md                    # Mermaid ER Diagram definitions
-│   └── USER_ROLES_WORKFLOW_GUIDE.md     # Detailed user workflow diagrams
+│   └── ER_DIAGRAM.md                    # Mermaid ER Diagram definitions
 ├── faculty/                   # Faculty portal (Vehicles, Bookings, History)
 ├── student/                   # Student portal (Vehicles, Bookings, History)
 ├── security/                  # Gate officer portal (Entry, Exit, Live Status)
@@ -267,7 +266,6 @@ Detailed academic documentation and project specifications are included in the [
 - 📄 **[Comprehensive Project Report (Markdown)](docs/Comprehensive_Project_Report.md):** Full academic project report with workflow diagrams, relational schemas, and feature-by-feature SQL query breakdowns.
 - 📊 **[Data Dictionary](docs/DATA_DICTIONARY.md):** Table schemas, column types, keys, and constraint definitions.
 - 📐 **[ER Diagram](docs/ER_DIAGRAM.md):** Mermaid diagrams for Chen's notation and Crow's Foot ER representations.
-- 🔄 **[User Roles & Workflow Guide](docs/USER_ROLES_WORKFLOW_GUIDE.md):** Sequence diagrams and step-by-step role guides.
 
 ---
 
